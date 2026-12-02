@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <OptionStrict>On</OptionStrict>
+    <StartupObject>App_3_VB.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\LicensingDebug\LicensingDebug.VisualBasic.vbproj" />
+    <ProjectReference Include="..\..\TelerikComponents\Telerik_WF_v1\Telerik_WF_v1.csproj" />
+  </ItemGroup>
+</Project>

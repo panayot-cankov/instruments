@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <MockControlVersion>1.0.0.0</MockControlVersion>
+    <PinnedLicensingVersion>1.8.2</PinnedLicensingVersion>
+  </PropertyGroup>
+  <Import Project="..\Shared\MockControl.props" />
+</Project>

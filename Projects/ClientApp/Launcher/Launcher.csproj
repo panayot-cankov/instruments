@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FixtureApp Include="..\App_1\App_1.csproj" Destination="App_1" />
+    <FixtureApp Include="..\App_2\App_2.csproj" Destination="App_2" />
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <Import Project="..\FixtureHost.targets" />
+</Project>

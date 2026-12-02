@@ -1,0 +1,166 @@
+Smoke checks passed (Baseline).
+
+=== App_1 ===
+Domain: Launcher.exe (ID 1)
+Configuration: <run>\Launcher.exe.Config
+Control: Telerik.WinFroms.Mock.RadMockBox
+Control assembly: Telerik_WF, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\App_1\Telerik_WF.dll
+Requested runtime: Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef
+Loaded Telerik.Licensing.Runtime:
+ - Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef | <run>\App_1\Telerik.Licensing.Runtime.dll
+Entry assembly: Launcher, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\Launcher.exe
+Entry licensing attributes: (none)
+
+RECOMMENDATIONS
+Add Telerik.Licensing script key attributes to: Launcher.
+Use the example for your project language and replace eyJhbGc... with your script key.
+
+C#:
+```
+[assembly: global::Telerik.Licensing.EvidenceAttribute("eyJhbGc...")]
+```
+
+VB.NET:
+```
+Imports Telerik.Licensing
+<Assembly: Telerik.Licensing.EvidenceAttribute("eyJhbGc...")>
+```
+
+=== App_2_1 ===
+Domain: App_2 (ID 2)
+Configuration: <run>\App_2\App_2.exe.config
+Control: Telerik.WinFroms.Mock.RadMockBox
+Control assembly: Telerik_WF, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\App_2\App_2_1\Telerik_WF.dll
+Requested runtime: Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef
+Loaded Telerik.Licensing.Runtime:
+ - Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef | <run>\App_2\App_2_1\Telerik.Licensing.Runtime.dll
+Entry assembly: App_2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\App_2\App_2.exe
+Entry licensing attributes: (none)
+
+RECOMMENDATIONS
+Add Telerik.Licensing script key attributes to: App_2.
+Use the example for your project language and replace eyJhbGc... with your script key.
+
+C#:
+```
+[assembly: global::Telerik.Licensing.EvidenceAttribute("eyJhbGc...")]
+```
+
+VB.NET:
+```
+Imports Telerik.Licensing
+<Assembly: Telerik.Licensing.EvidenceAttribute("eyJhbGc...")>
+```
+
+=== App_2_2 ===
+Domain: App_2 (ID 2)
+Configuration: <run>\App_2\App_2.exe.config
+Control: Telerik.WinFroms.Mock.RadMockBox
+Control assembly: Telerik_WF, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\App_2\App_2_2\Telerik_WF.dll
+Requested runtime: Telerik.Licensing.Runtime, Version=1.9.3.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef
+Loaded Telerik.Licensing.Runtime:
+ - Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef | <run>\App_2\App_2_1\Telerik.Licensing.Runtime.dll
+ - Telerik.Licensing.Runtime, Version=1.9.3.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef | <run>\App_2\App_2_2\Telerik.Licensing.Runtime.dll
+Entry assembly: App_2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\App_2\App_2.exe
+Entry licensing attributes: (none)
+
+RECOMMENDATIONS
+Add Telerik.Licensing script key attributes to: App_2.
+Use the example for your project language and replace eyJhbGc... with your script key.
+
+C#:
+```
+[assembly: global::Telerik.Licensing.EvidenceAttribute("eyJhbGc...")]
+```
+
+VB.NET:
+```
+Imports Telerik.Licensing
+<Assembly: Telerik.Licensing.EvidenceAttribute("eyJhbGc...")>
+```
+
+Add a binding redirect to pin the licensing version in: App_2.
+Merge this example into the host configuration and match newVersion to the deployed runtime assembly version.
+
+```
+<configuration>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Telerik.Licensing.Runtime"
+                          publicKeyToken="98bb5b04e55c09ef"
+                          culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-65535.65535.65535.65535"
+                         newVersion="1.12.2.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>
+```
+
+=== App_3_App_2_1 ===
+Domain: App_3 (ID 3)
+Configuration: <run>\App_2\App_2.exe.config
+Control: Telerik.WinFroms.Mock.RadMockBox
+Control assembly: Telerik_WF, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\App_2\App_2_1\Telerik_WF.dll
+Requested runtime: Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef
+Loaded Telerik.Licensing.Runtime:
+ - Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef | <run>\App_2\App_2_1\Telerik.Licensing.Runtime.dll
+Entry assembly: (none)
+Entry licensing attributes: (none)
+
+RECOMMENDATIONS
+No entry assembly was found. Before creating Telerik controls, call TelerikLicensing.RegisterEntryAssembly(assembly) in this AppDomain with the assembly that contains the licensing attributes.
+
+Ensure the current AppDomain configuration has a binding redirect so the controls and registration use the same licensing runtime.
+Merge this example into the host configuration and match newVersion to the deployed runtime assembly version.
+
+```
+<configuration>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Telerik.Licensing.Runtime"
+                          publicKeyToken="98bb5b04e55c09ef"
+                          culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-65535.65535.65535.65535"
+                         newVersion="1.12.2.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>
+```
+
+=== App_3_App_2_2 ===
+Domain: App_3 (ID 3)
+Configuration: <run>\App_2\App_2.exe.config
+Control: Telerik.WinFroms.Mock.RadMockBox
+Control assembly: Telerik_WF, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b6eced41af79aef | <run>\App_2\App_2_2\Telerik_WF.dll
+Requested runtime: Telerik.Licensing.Runtime, Version=1.9.3.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef
+Loaded Telerik.Licensing.Runtime:
+ - Telerik.Licensing.Runtime, Version=1.8.2.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef | <run>\App_2\App_2_1\Telerik.Licensing.Runtime.dll
+ - Telerik.Licensing.Runtime, Version=1.9.3.0, Culture=neutral, PublicKeyToken=98bb5b04e55c09ef | <run>\App_2\App_2_2\Telerik.Licensing.Runtime.dll
+Entry assembly: (none)
+Entry licensing attributes: (none)
+
+RECOMMENDATIONS
+No entry assembly was found. Before creating Telerik controls, call TelerikLicensing.RegisterEntryAssembly(assembly) in this AppDomain with the assembly that contains the licensing attributes.
+
+Ensure the current AppDomain configuration has a binding redirect so the controls and registration use the same licensing runtime.
+Merge this example into the host configuration and match newVersion to the deployed runtime assembly version.
+
+```
+<configuration>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Telerik.Licensing.Runtime"
+                          publicKeyToken="98bb5b04e55c09ef"
+                          culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-65535.65535.65535.65535"
+                         newVersion="1.12.2.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>
+```

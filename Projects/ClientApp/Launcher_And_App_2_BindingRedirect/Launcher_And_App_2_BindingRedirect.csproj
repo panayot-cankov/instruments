@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Launcher\Program.cs" Link="Program.cs" />
+    <Compile Include="..\Launcher\HostUi.cs" Link="HostUi.cs" />
+    <Reference Include="System.Configuration" />
+    <PackageReference Include="Telerik.Licensing" Version="[$(HostLicensingVersion)]" />
+    <FixtureApp Include="..\App_1\App_1.csproj" Destination="App_1" />
+    <FixtureApp Include="..\App_2_BindingRedirect\App_2_BindingRedirect.csproj" Destination="App_2" />
+  </ItemGroup>
+  <Import Project="..\FixtureHost.targets" />
+</Project>

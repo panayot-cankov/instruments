@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="..\Shared\RadControlFactory.cs" Link="RadControlFactory.cs" />
+    <ProjectReference Include="..\..\..\LicensingDebug\LicensingDebug.CSharp.csproj" />
+    <ProjectReference Include="..\..\TelerikComponents\Telerik_WF_v1\Telerik_WF_v1.csproj" />
+  </ItemGroup>
+</Project>

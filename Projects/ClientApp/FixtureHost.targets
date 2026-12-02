@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="@(FixtureApp)" ReferenceOutputAssembly="false" PrivateAssets="all" ExcludeAssets="all" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\LicensingDebug\LicensingDebug.CSharp.csproj" />
+  </ItemGroup>
+
+  <Target Name="StageFixtureApps" AfterTargets="CopyFilesToOutputDirectory"
+          Condition="'@(FixtureApp)' != '' and '$(DesignTimeBuild)' != 'true'"
+          Outputs="%(FixtureApp.Destination)">
+    <PropertyGroup>
+      <_FixtureAppDestination>$(TargetDir)%(FixtureApp.Destination)\</_FixtureAppDestination>
+    </PropertyGroup>
+    <MSBuild Projects="@(FixtureApp)" Targets="GetTargetPath">
+      <Output TaskParameter="TargetOutputs" ItemName="_FixtureAppOutput" />
+    </MSBuild>
+    <ItemGroup>
+      <_FixtureAppFile Include="%(_FixtureAppOutput.RootDir)%(_FixtureAppOutput.Directory)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_FixtureAppFile)"
+          DestinationFiles="@(_FixtureAppFile->'$(_FixtureAppDestination)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
+</Project>

@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseIntermediateOutputPath>obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <FixtureKey>$(MSBuildThisFileDirectory)..\Debug.snk</FixtureKey>
+    <SignAssembly Condition="'$(SignAssembly)' == '' And Exists('$(FixtureKey)')">true</SignAssembly>
+    <AssemblyOriginatorKeyFile Condition="'$(AssemblyOriginatorKeyFile)' == '' And Exists('$(FixtureKey)')">$(FixtureKey)</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+</Project>

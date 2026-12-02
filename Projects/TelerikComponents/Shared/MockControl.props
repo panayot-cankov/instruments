@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <AssemblyName>Telerik_WF</AssemblyName>
+    <AssemblyVersion>$(MockControlVersion)</AssemblyVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The mock control consumes the runtime, but does not embed a key or run the build task. -->
+    <PackageReference Include="Telerik.Licensing" Version="[$(PinnedLicensingVersion)]"
+                      ExcludeAssets="build;buildTransitive;analyzers" />
+    <Compile Include="$(MSBuildThisFileDirectory)RadMockBox.cs" Link="RadMockBox.cs" />
+  </ItemGroup>
+</Project>
